@@ -1,18 +1,61 @@
-const slots = document.querySelectorAll('.time-slot');
-slots.forEach(slot => {
-  const time = slot.dataset.time;
+const boxes = document.querySelectorAll(".box")
 
-  if (localStorage.getItem(time) === 'done') {
-    slot.classList.add('completed');
-  }
+boxes.forEach(box => {
 
-  slot.addEventListener('click', () => {
-    slot.classList.toggle('completed');
+const id = box.dataset.id
 
-    if (slot.classList.contains('completed')) {
-      localStorage.setItem(time, 'done');
-    } else {
-      localStorage.removeItem(time);
-    }
-  });
-});
+if(localStorage.getItem(id)){
+box.classList.add("done")
+}
+
+box.addEventListener("click", () => {
+
+box.classList.toggle("done")
+
+if(box.classList.contains("done")){
+localStorage.setItem(id,"done")
+}else{
+localStorage.removeItem(id)
+}
+
+updateChart()
+
+})
+
+})
+
+function countWorkouts(){
+
+const days = ["mon","tue","wed","thu","fri","sat","sun"]
+
+return days.map(day=>{
+let count = 0
+
+document.querySelectorAll(`.box[data-id^="${day}"]`).forEach(box=>{
+if(box.classList.contains("done")){
+count++
+}
+})
+
+return count
+})
+
+}
+
+const ctx = document.getElementById("progressChart")
+
+const chart = new Chart(ctx,{
+type:"bar",
+data:{
+labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+datasets:[{
+label:"Workouts Completed",
+data:countWorkouts()
+}]
+}
+})
+
+function updateChart(){
+chart.data.datasets[0].data = countWorkouts()
+chart.update()
+}

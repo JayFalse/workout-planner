@@ -4,15 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Workout Planner</title>
+
 <link rel="stylesheet" href="style.css">
+
+<!-- Chart.js library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
+
 <body>
-<h1>My Workout Planner</h1>
-<div class="schedule">
-  <div class="time-slot" data-time="6am">6 AM - Chest Workout</div>
-  <div class="time-slot" data-time="7am">7 AM - Cardio</div>
-  <div class="time-slot" data-time="8am">8 AM - Leg Day</div>
+
+<h1>Workout Planner Dashboard</h1>
+
+<!-- GRAPH AREA -->
+<div class="chart-container">
+<canvas id="progressChart"></canvas>
 </div>
+
+<!-- WEEKLY GRID -->
+<div class="planner">
+
+<div class="row header">
+<div>Time</div>
+<div>Mon</div>
+<div>Tue</div>
+<div>Wed</div>
+<div>Thu</div>
+<div>Fri</div>
+<div>Sat</div>
+<div>Sun</div>
+</div>
+
+<div class="row">
+<div>6 AM</div>
+<div class="box" data-id="mon6"></div>
+<div class="box" data-id="tue6"></div>
+<div class="box" data-id="wed6"></div>
+<div class="box" data-id="thu6"></div>
+<div class="box" data-id="fri6"></div>
+<div class="box" data-id="sat6"></div>
+<div class="box" data-id="sun6"></div>
+</div>
+
+<div class="row">
+<div>7 AM</div>
+<div class="box" data-id="mon7"></div>
+<div class="box" data-id="tue7"></div>
+<div class="box" data-id="wed7"></div>
+<div class="box" data-id="thu7"></div>
+<div class="box" data-id="fri7"></div>
+<div class="box" data-id="sat7"></div>
+<div class="box" data-id="sun7"></div>
+</div>
+
+</div>
+
 <script src="script.js"></script>
+
 </body>
 </html>
