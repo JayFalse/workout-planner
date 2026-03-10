@@ -1,6 +1,6 @@
 body{
 font-family: Arial, sans-serif;
-background:#f4f4f4;
+background:#3a3232;
 padding:40px;
 text-align:center;
 }
@@ -20,7 +20,7 @@ grid-template-columns:100px repeat(7,1fr);
 }
 
 .row div{
-border:1px solid #ccc;
+border:1px solid #211e1e;
 padding:10px;
 min-height:40px;
 display:flex;
@@ -30,16 +30,16 @@ justify-content:center;
 
 .header{
 font-weight:bold;
-background:#ddd;
+background:#0d0c0c;
 }
 
 .box{
 cursor:pointer;
-background:white;
+background:rgb(35, 34, 34);
 }
 
 .box:hover{
-background:#eee;
+background:#413c3c;
 }
 
 .done{
