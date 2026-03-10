@@ -1,0 +1,12 @@
+.time-slot {
+  padding: 10px;
+  margin: 5px;
+  border: 1px solid #333;
+  cursor: pointer;
+}
+
+.completed {
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: line-through;
+}
