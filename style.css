@@ -1,5 +1,5 @@
 body{
-font-family: Arial;
+font-family: Arial, sans-serif;
 background:#f4f4f4;
 padding:40px;
 text-align:center;
@@ -10,18 +10,22 @@ margin-bottom:30px;
 }
 
 .planner{
-width:800px;
+width:900px;
 margin:auto;
 }
 
 .row{
 display:grid;
-grid-template-columns:80px repeat(7,1fr);
+grid-template-columns:100px repeat(7,1fr);
 }
 
 .row div{
 border:1px solid #ccc;
 padding:10px;
+min-height:40px;
+display:flex;
+align-items:center;
+justify-content:center;
 }
 
 .header{
@@ -31,7 +35,7 @@ background:#ddd;
 
 .box{
 cursor:pointer;
-height:40px;
+background:white;
 }
 
 .box:hover{
